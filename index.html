@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#174b32"><meta name="description" content="A simple crop recommendation website using soil type, season, rainfall and water availability.">
+<title>KrishiSathi | Crop Recommendation</title>
+<style>
+:root{--green:#174b32;--green2:#246b45;--lime:#d8efbd;--cream:#f5f8f1;--ink:#203329;--muted:#637268;--line:#dce6dc;--white:#fff;--gold:#f0b84b;--shadow:0 16px 40px #173d2410}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}button,select{font:inherit}.topbar{background:var(--green);color:#fff;padding:14px max(22px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}.brand-mark{width:38px;height:38px;border-radius:12px;background:#ffffff1c;display:grid;place-items:center;font-size:21px}.topnote{font-size:12px;color:#d9ebdf}.hero{background:linear-gradient(120deg,#174b32 0%,#246b45 65%,#3c8054 100%);color:#fff;padding:52px 22px 72px}.hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:30px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.8px;color:#cce8d0;font-weight:700}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:12px 0 15px;max-width:700px}.hero p{color:#e0eee3;max-width:640px;margin:0}.hero-art{justify-self:end;width:min(100%,280px);aspect-ratio:1;border-radius:44% 56% 58% 42%;background:#ffffff12;border:1px solid #ffffff35;display:grid;place-items:center;font-size:116px;transform:rotate(-5deg)}.main{max-width:1120px;margin:-35px auto 0;padding:0 22px 54px;position:relative}.panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(20px,4vw,34px)}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}.section-head h2{font-size:22px;margin:0;color:var(--green)}.section-head p{margin:5px 0 0;color:var(--muted);font-size:14px}.step{font-size:12px;font-weight:700;color:var(--green2);background:#eaf4e9;border-radius:999px;padding:7px 12px;white-space:nowrap}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:8px}.field select{width:100%;padding:13px 14px;border:1px solid #cbd8ce;border-radius:12px;background:#fff;color:var(--ink);outline:none}.field select:focus{border-color:var(--green2);box-shadow:0 0 0 3px #246b451c}.hint{font-size:11px;color:var(--muted);margin-top:6px}.actions{display:flex;align-items:center;gap:12px;margin-top:24px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:13px 19px;font-weight:750;cursor:pointer;transition:.18s}.btn-primary{background:var(--green2);color:white;box-shadow:0 5px 12px #246b4525}.btn-primary:hover{background:var(--green);transform:translateY(-1px)}.btn-light{background:#eef4ed;color:var(--green)}.btn-light:hover{background:#e2eee0}.btn:focus-visible{outline:3px solid #e6ad39;outline-offset:3px}.privacy{font-size:12px;color:var(--muted)}.result{display:none;margin-top:24px;border:1px solid #cfe2ce;background:#f5fbf2;border-radius:16px;padding:22px}.result.show{display:block}.result-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.result h3{margin:0;color:var(--green);font-size:20px}.result-sub{font-size:13px;color:var(--muted);margin:5px 0 16px}.crop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}.crop{background:#fff;border:1px solid #dce9d8;border-radius:12px;padding:13px}.crop strong{display:block;color:var(--green);font-size:15px}.crop span{font-size:12px;color:var(--muted)}.result-note{font-size:12px;color:#5d6d60;margin:15px 0 0}.voice-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.voice{border:1px solid #c7d9c7;background:#fff;color:var(--green);padding:9px 13px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}.voice:hover{background:#eaf4e9}.voice:disabled{opacity:.5;cursor:not-allowed}.lower{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.info{padding:22px}.info h3{color:var(--green);margin:0 0 8px;font-size:16px}.info p{color:var(--muted);font-size:13px;margin:0}.info ul{padding-left:18px;margin:10px 0 0;color:var(--muted);font-size:13px}.footer{text-align:center;color:#708074;font-size:12px;padding:20px}.toast{position:fixed;bottom:20px;right:20px;background:#203b2b;color:#fff;padding:12px 16px;border-radius:11px;box-shadow:var(--shadow);font-size:13px;z-index:5;max-width:calc(100% - 40px)}@media(max-width:700px){.hero-inner{grid-template-columns:1fr}.hero-art{display:none}.hero{padding:42px 22px 62px}.fields,.lower{grid-template-columns:1fr}.topnote{display:none}.section-head{display:block}.step{display:inline-block;margin-top:12px}.main{padding-left:14px;padding-right:14px}}
+</style></head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">🌱</span><span>KrishiSathi</span></div><div class="topnote">Simple guidance for smarter farming</div></header>
+<section class="hero"><div class="hero-inner"><div><div class="eyebrow">Basic Crop Recommendation System</div><h1>Choose the right crop for your field.<br><span style="font-size:.58em;font-weight:600">ನಿಮ್ಮ ಹೊಲಕ್ಕೆ ಸೂಕ್ತವಾದ ಬೆಳೆ ಆಯ್ಕೆಮಾಡಿ.</span></h1><p>Enter a few details about your land and growing conditions to see crop suggestions. <span lang="kn">ಬೆಳೆ ಸಲಹೆ ಪಡೆಯಲು ನಿಮ್ಮ ಹೊಲದ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.</span></p></div><div class="hero-art" aria-hidden="true">🌾</div></div></section>
+<main class="main">
+<section class="panel" aria-labelledby="form-title"><div class="section-head"><div><h2 id="form-title">Field details <span lang="kn">/ ಹೊಲದ ವಿವರಗಳು</span></h2><p>Tell us about your field to get crop suggestions. <span lang="kn">ಬೆಳೆ ಸಲಹೆ ಪಡೆಯಲು ನಿಮ್ಮ ಹೊಲದ ವಿವರಗಳನ್ನು ನೀಡಿ.</span></p></div><span class="step">4 simple inputs</span></div>
+<form id="recommendation-form"><div class="fields">
+<div class="field"><label for="soil">Soil type / ಮಣ್ಣಿನ ವಿಧ *</label><select id="soil" required><option value="">Choose soil type / ಮಣ್ಣಿನ ವಿಧ ಆಯ್ಕೆಮಾಡಿ</option><option value="Red soil">Red soil / ಕೆಂಪು ಮಣ್ಣು</option><option value="Black soil">Black soil / ಕಪ್ಪು ಮಣ್ಣು</option><option value="Sandy soil">Sandy soil / ಮರಳು ಮಣ್ಣು</option><option value="Loamy soil">Loamy soil / ಗೋಡು ಮಣ್ಣು</option><option value="Alluvial soil">Alluvial soil / ಮೆಕ್ಕಲು ಮಣ್ಣು</option></select><div class="hint">Select the main soil type in your field. / ನಿಮ್ಮ ಹೊಲದ ಮುಖ್ಯ ಮಣ್ಣಿನ ವಿಧವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</div></div>
+<div class="field"><label for="season">Cropping season / ಬೆಳೆ ಋತು *</label><select id="season" required><option value="">Choose season / ಋತು ಆಯ್ಕೆಮಾಡಿ</option><option value="Kharif">Kharif (Monsoon) / ಮುಂಗಾರು</option><option value="Rabi">Rabi (Post-monsoon) / ಹಿಂಗಾರು</option><option value="Summer">Summer / ಬೇಸಿಗೆ</option><option value="Winter">Winter / ಚಳಿಗಾಲ</option><option value="Spring">Spring / ವಸಂತ</option></select><div class="hint">Choose the season in which you plan to grow. / ಬೆಳೆಯಲು ಉದ್ದೇಶಿಸಿರುವ ಋತುವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</div></div>
+<div class="field"><label for="rain">Expected rainfall / ನಿರೀಕ್ಷಿತ ಮಳೆ ಪ್ರಮಾಣ *</label><select id="rain" required><option value="">Choose rainfall level / ಮಳೆ ಪ್ರಮಾಣ ಆಯ್ಕೆಮಾಡಿ</option><option value="Low">Low (below 600 mm) / ಕಡಿಮೆ</option><option value="Medium">Medium (600–1100 mm) / ಮಧ್ಯಮ</option><option value="High">High (above 1100 mm) / ಹೆಚ್ಚು</option></select><div class="hint">Use your expected seasonal rainfall. / ಋತುವಿನ ನಿರೀಕ್ಷಿತ ಮಳೆ ಪ್ರಮಾಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ.</div></div>
+<div class="field"><label for="water">Water availability / ನೀರಿನ ಲಭ್ಯತೆ *</label><select id="water" required><option value="">Choose water availability / ನೀರಿನ ಲಭ್ಯತೆ ಆಯ್ಕೆಮಾಡಿ</option><option value="Low">Low — rainfed / ಕಡಿಮೆ — ಮಳೆ ಆಧಾರಿತ</option><option value="Moderate">Moderate — borewell / drip / ಮಧ್ಯಮ — ಕೊಳವೆಬಾವಿ / ಹನಿ ನೀರಾವರಿ</option><option value="High">High — canal / reliable supply / ಹೆಚ್ಚು — ಕಾಲುವೆ / ನಿರಂತರ ಪೂರೈಕೆ</option></select><div class="hint">Consider irrigation available to your field. / ನಿಮ್ಮ ಹೊಲಕ್ಕೆ ಲಭ್ಯವಿರುವ ನೀರಾವರಿಯನ್ನು ಪರಿಗಣಿಸಿ.</div></div>
+</div><div class="actions"><button class="btn btn-primary" type="submit">🌱 Get crop suggestions / ಬೆಳೆ ಸಲಹೆ ಪಡೆಯಿರಿ</button><button class="btn btn-light" type="reset" id="reset-btn">Reset fields / ಮರುಹೊಂದಿಸಿ</button><span class="privacy">No account or sign-in required.</span></div></form>
+<p id="status-message" role="status" style="display:none;margin-top:16px;padding:12px 14px;border-radius:10px;background:#fff4d9;color:#674b0b;font-size:13px"></p>
+<div class="result" id="result" aria-live="polite"><div class="result-top"><h3>Recommended crops / ಶಿಫಾರಸು ಮಾಡಿದ ಬೆಳೆಗಳು</h3><button class="btn btn-light" id="print-btn" type="button">Print result</button></div><p class="result-sub" id="result-summary"></p><div class="crop-grid" id="crop-list"></div><div class="voice-row"><button class="voice" id="speak-en" type="button">🔊 Listen in English</button><button class="voice" id="speak-kn" type="button">🔊 ಕನ್ನಡದಲ್ಲಿ ಕೇಳಿ (Kannada)</button><button class="voice" id="stop-voice" type="button">■ Stop voice</button></div><p class="result-note">These are preliminary suggestions from the prototype's rule set, not a guarantee of yield. Confirm crop choice, variety, sowing dates and inputs with your local agriculture officer or Krishi Vigyan Kendra.</p></div>
+</section>
+<div class="lower"><section class="panel info"><h3>How it works</h3><p>The system compares your four selections with 225 built-in demonstration rules and displays matching suggestions.</p><ul><li>Choose soil type and season.</li><li>Select rainfall and water availability.</li><li>View crop suggestions and listen in English or Kannada.</li></ul></section><section class="panel info"><h3>About this project</h3><p>This academic prototype demonstrates a simple, dataset-driven crop recommendation workflow. The rule data stays behind the scenes and is not displayed in the farmer-facing website.</p></section></div>
+</main><footer class="footer">KrishiSathi · Basic Crop Recommendation System · 225 demonstration rules</footer>
+<script>
+(function () {
+  // 180 built-in demonstration records: 5 soil types × 5 seasons × 3 rainfall levels × 3 water levels.
+  // These are broad educational matches, not locally validated agronomic prescriptions.
+  const soilTypes = ['Red soil','Black soil','Sandy soil','Loamy soil','Alluvial soil'];
+  const seasons = ['Kharif','Rabi','Summer','Winter','Spring'];
+  const rainLevels = ['Low','Medium','High'];
+  const waterLevels = ['Low','Moderate','High'];
+  const cropPool = {
+    'Red soil': {
+      Kharif: ['Finger millet (Ragi)','Pigeon pea (Tur)','Groundnut','Maize','Green gram'],
+      Rabi: ['Horse gram (Huruli)','Chickpea (Chana)','Safflower','Sunflower'],
+      Summer: ['Horse gram (Huruli)','Green gram','Sesame','Watermelon'],
+      Winter: ['Chickpea (Chana)','Safflower','Sunflower','Horse gram (Huruli)'],
+      Spring: ['Green gram','Cowpea','Sesame','Watermelon']
+    },
+    'Black soil': {
+      Kharif: ['Cotton','Soybean','Pigeon pea (Tur)','Maize','Sorghum (Jowar)'],
+      Rabi: ['Chickpea (Chana)','Wheat','Safflower','Sunflower'],
+      Summer: ['Sunflower','Groundnut','Green gram','Sesame'],
+      Winter: ['Wheat','Chickpea (Chana)','Safflower','Sunflower'],
+      Spring: ['Green gram','Groundnut','Sesame','Sunflower']
+    },
+    'Sandy soil': {
+      Kharif: ['Pearl millet (Bajra)','Groundnut','Cowpea','Sesame'],
+      Rabi: ['Chickpea (Chana)','Mustard','Horse gram (Huruli)'],
+      Summer: ['Pearl millet (Bajra)','Watermelon','Cucumber','Cowpea'],
+      Winter: ['Chickpea (Chana)','Mustard','Horse gram (Huruli)'],
+      Spring: ['Pearl millet (Bajra)','Cowpea','Watermelon','Sesame']
+    },
+    'Loamy soil': {
+      Kharif: ['Maize','Paddy (Rice)','Green gram','Tomato','Pigeon pea (Tur)'],
+      Rabi: ['Wheat','Chickpea (Chana)','Mustard','Potato','Peas'],
+      Summer: ['Green gram','Watermelon','Cucumber','Groundnut'],
+      Winter: ['Wheat','Chickpea (Chana)','Mustard','Peas'],
+      Spring: ['Green gram','Groundnut','Watermelon','Cucumber']
+    },
+    'Alluvial soil': {
+      Kharif: ['Paddy (Rice)','Maize','Sugarcane','Jute','Green gram'],
+      Rabi: ['Wheat','Mustard','Chickpea (Chana)','Potato','Lentil'],
+      Summer: ['Maize','Watermelon','Cucumber','Green gram'],
+      Winter: ['Wheat','Mustard','Chickpea (Chana)','Lentil'],
+      Spring: ['Maize','Green gram','Watermelon','Cucumber']
+    }
+  };
+  const rules = [];
+  let ruleNumber = 1;
+  for (const soil of soilTypes) {
+    for (const season of seasons) {
+      for (const rain of rainLevels) {
+        for (const water of waterLevels) {
+          const pool = cropPool[soil][season];
+          // Rotate the suggestions so each parameter combination has a distinct stored record.
+          const offset = (rainLevels.indexOf(rain) + waterLevels.indexOf(water)) % pool.length;
+          let selected = [pool[offset], pool[(offset + 1) % pool.length]];
+          // For drier conditions, prefer drought-tolerant options from the relevant soil/season pool.
+          if (rain === 'Low' && water === 'Low') {
+            const dryPreferred = pool.filter(c => /millet|horse gram|cowpea|chickpea|safflower|sesame|green gram|groundnut/i.test(c));
+            if (dryPreferred.length) selected = dryPreferred.slice(0, 2);
+          }
+          // Water-demanding crops are not automatically suggested under low water availability.
+          if (water === 'Low') {
+            const conservative = selected.filter(c => !/paddy|rice|sugarcane|jute|potato/i.test(c));
+            if (conservative.length) selected = conservative;
+          }
+          rules.push({id:'CR'+String(ruleNumber++).padStart(3,'0'),soil,season,rain,water,crops:[...new Set(selected)]});
+        }
+      }
+    }
+  }
+
+  const kannada = {'Finger millet (Ragi)':'ರಾಗಿ','Pigeon pea (Tur)':'ತೊಗರಿ','Maize':'ಮೆಕ್ಕೆಜೋಳ','Groundnut':'ಕಡಲೆಕಾಯಿ','Cotton':'ಹತ್ತಿ','Soybean':'ಸೋಯಾಬೀನ್','Paddy (Rice)':'ಭತ್ತ','Chickpea (Chana)':'ಕಡಲೆ','Wheat':'ಗೋಧಿ','Sunflower':'ಸೂರ್ಯಕಾಂತಿ','Tomato':'ಟೊಮೇಟೊ','Green gram':'ಹೆಸರುಕಾಳು','Mustard':'ಸಾಸಿವೆ','Potato':'ಆಲೂಗಡ್ಡೆ','Pearl millet (Bajra)':'ಸಜ್ಜೆ','Drought-tolerant millets':'ಬರ ನಿರೋಧಕ ಸಿರಿಧಾನ್ಯಗಳು','Horse gram (Huruli)':'ಹುರಳಿ','Sugarcane':'ಕಬ್ಬು','Chickpea':'ಕಡಲೆ','Watermelon':'ಕಲ್ಲಂಗಡಿ','Cucumber':'ಸೌತೆಕಾಯಿ','Safflower':'ಕುಸುಬೆ','Sorghum (Jowar)':'ಜೋಳ','Cowpea':'ಅಲಸಂದೆ','Sesame':'ಎಳ್ಳು','Peas':'ಬಟಾಣಿ','Jute':'ಸೆಣಬು','Lentil':'ಮಸೂರ ಬೇಳೆ','Vegetable cowpea':'ತರಕಾರಿ ಅಲಸಂದೆ'};
+  let lastCrops = [];
+  function el(id){ return document.getElementById(id); }
+  function showToast(message){ const box=el('status-message'); if(box){box.textContent=message;box.style.display='block';} }
+  function recommend(event){
+    if(event) event.preventDefault();
+    try {
+      const input={soil:el('soil').value,season:el('season').value,rain:el('rain').value,water:el('water').value};
+      if(!input.soil || !input.season || !input.rain || !input.water){showToast('Please select all four options before requesting suggestions.');return;}
+      let found=rules.filter(r=>r.soil===input.soil && r.season===input.season && r.rain===input.rain && r.water===input.water);
+      let crops=[...new Set(found.flatMap(r=>r.crops))];
+      let note='These are preliminary demonstration suggestions. Confirm crop choice and sowing advice with your local agriculture officer.';
+      if(!crops.length){found=rules.filter(r=>r.soil===input.soil && r.season===input.season);crops=[...new Set(found.flatMap(r=>r.crops))];note=crops.length?'No exact match for all four inputs. These alternatives match your soil and season; verify rainfall and irrigation suitability locally.':'No stored rule matches this soil and season. For demonstration only, consider locally suitable millets or pulses and ask your agriculture officer.';}
+      if(!crops.length)crops=['Finger millet (Ragi)','Horse gram (Huruli)'];
+      lastCrops=crops;
+      el('result-summary').textContent=`Your selections: ${input.soil} | ${input.season} | ${input.rain} rainfall | ${input.water} water availability`;
+      const list=el('crop-list'); list.replaceChildren();
+      crops.forEach(name=>{const card=document.createElement('div');card.className='crop';const title=document.createElement('strong');title.textContent=name;const local=document.createElement('span');local.textContent=kannada[name]||'Kannada name not available';card.append(title,local);list.append(card);});
+      const noteEl=document.querySelector('.result-note'); if(noteEl)noteEl.textContent=note;
+      el('result').classList.add('show');
+      el('result').scrollIntoView({behavior:'auto',block:'start'});
+      const status=el('status-message');if(status)status.style.display='none';
+    } catch(err){ console.error(err); showToast('Something went wrong while generating suggestions. Please refresh the page and try again.'); }
+  }
+  let onlineKannadaAudio = null;
+  let onlineAudioUrls = [];
+  let onlineAudioIndex = 0;
+  function stopAllSpeech(){
+    if(window.speechSynthesis) window.speechSynthesis.cancel();
+    if(onlineKannadaAudio){ onlineKannadaAudio.pause(); onlineKannadaAudio.removeAttribute('src'); onlineKannadaAudio.load(); onlineKannadaAudio=null; }
+  }
+  function playKannadaOnline(textToSpeak){
+    // Try Google's current public TTS endpoint, then its alternate client endpoint.
+    // These are network fallbacks; they cannot be guaranteed by a static/offline HTML file.
+    stopAllSpeech();
+    const q=encodeURIComponent(textToSpeak);
+    onlineAudioUrls=[
+      'https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=kn&q='+q,
+      'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=kn&q='+q
+    ];
+    onlineAudioIndex=0;
+    const tryNext=()=>{
+      if(onlineAudioIndex>=onlineAudioUrls.length){
+        showToast('ಕನ್ನಡ ಧ್ವನಿ ಪ್ಲೇ ಆಗಲಿಲ್ಲ. ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ Kannada voice ಇಲ್ಲದಿರಬಹುದು ಅಥವಾ ಆನ್‌ಲೈನ್ TTS ಸೇವೆ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. Chrome/Edge ನಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ Kannada voice ಅನ್ನು ಸಾಧನದ ಭಾಷೆ/ಟೆಕ್ಸ್ಟ್-ಟು-ಸ್ಪೀಚ್ ಸೆಟ್ಟಿಂಗ್‌ನಲ್ಲಿ ಸ್ಥಾಪಿಸಿ.');
+        return;
+      }
+      const audio=new Audio(); onlineKannadaAudio=audio; audio.preload='auto';
+      audio.onended=()=>{showToast('ಕನ್ನಡ ಧ್ವನಿ ಪ್ಲೇ ಆಯಿತು.');};
+      audio.onerror=()=>{onlineAudioIndex++;tryNext();};
+      audio.src=onlineAudioUrls[onlineAudioIndex];
+      const playPromise=audio.play();
+      if(playPromise && typeof playPromise.catch==='function'){
+        playPromise.catch(()=>{onlineAudioIndex++;tryNext();});
+      }
+    };
+    tryNext();
+  }
+  function speakKannada(textToSpeak){
+    stopAllSpeech();
+    if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+      playKannadaOnline(textToSpeak); return;
+    }
+    const synth=window.speechSynthesis;
+    const tryNative=()=>{
+      const voices=synth.getVoices ? synth.getVoices() : [];
+      const knVoice=voices.find(v=>/^kn([_-]|$)/i.test(v.lang));
+      if(!knVoice){ playKannadaOnline(textToSpeak); return; }
+      const utterance=new SpeechSynthesisUtterance(textToSpeak);
+      utterance.lang=knVoice.lang || 'kn-IN'; utterance.voice=knVoice; utterance.rate=0.82;
+      utterance.onstart=()=>showToast('ಕನ್ನಡ ಧ್ವನಿ ಪ್ಲೇ ಆಗುತ್ತಿದೆ…');
+      utterance.onerror=()=>playKannadaOnline(textToSpeak);
+      synth.speak(utterance);
+    };
+    // Some browsers populate the voice list asynchronously.
+    let finished=false;
+    const run=()=>{if(finished)return;finished=true;tryNative();};
+    const voices=synth.getVoices ? synth.getVoices() : [];
+    if(voices.length){run();return;}
+    if(synth.addEventListener){synth.addEventListener('voiceschanged',run,{once:true});}
+    setTimeout(run,1200);
+  }
+  function speak(language){
+    if(!lastCrops.length){showToast('ಮೊದಲು ಬೆಳೆ ಸಲಹೆ ಪಡೆಯಿರಿ / First click Get crop suggestions.');return;}
+    const names=lastCrops.map(n=>language==='kn'?(kannada[n]||n):n);
+    const textToSpeak=language==='kn'?'ಶಿಫಾರಸು ಮಾಡಲಾದ ಬೆಳೆಗಳು: '+names.join(', '):'Recommended crops are: '+names.join(', ');
+    if(language==='kn'){
+      speakKannada(textToSpeak);
+      return;
+    }
+    if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+      showToast('Voice playback is not supported in this browser.');return;
+    }
+    if(onlineKannadaAudio){onlineKannadaAudio.pause();onlineKannadaAudio=null;}
+    const synth=window.speechSynthesis;
+    synth.cancel();
+    const utterance=new SpeechSynthesisUtterance(textToSpeak);
+    utterance.lang='en-IN';
+    utterance.rate=0.9;
+    const voices=synth.getVoices();
+    const enVoice=voices.find(v=>/^en-IN$/i.test(v.lang))||voices.find(v=>/^en([_-]|$)/i.test(v.lang));
+    if(enVoice)utterance.voice=enVoice;
+    utterance.onerror=()=>showToast('Voice playback failed. Check your browser and device speech settings.');
+    synth.speak(utterance);
+  }
+  function init(){
+    const form=el('recommendation-form'); if(form)form.addEventListener('submit',recommend);
+    const submit=form&&form.querySelector('button[type="submit"]'); if(submit)submit.addEventListener('click',function(e){if(!form.checkValidity()){return;} recommend(e);});
+    if(el('speak-en'))el('speak-en').addEventListener('click',()=>speak('en'));
+    if(el('speak-kn'))el('speak-kn').addEventListener('click',()=>speak('kn'));
+    if(el('stop-voice'))el('stop-voice').addEventListener('click',()=>{stopAllSpeech();});
+    if(el('reset-btn'))el('reset-btn').addEventListener('click',()=>{lastCrops=[];el('result').classList.remove('show');const status=el('status-message');if(status)status.style.display='none';});
+    if(el('print-btn'))el('print-btn').addEventListener('click',()=>window.print());
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script></body></html>
